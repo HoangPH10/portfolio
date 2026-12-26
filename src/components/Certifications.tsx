@@ -29,7 +29,7 @@ const certifications: Array<{ title: string; issuer: string; period: string; ver
 export function Certifications() {
   return (
     <section id="certifications" className="px-6 py-16">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading title="Certifications" />
         <ul className="grid gap-4 md:grid-cols-2">
           {certifications.map((cert) => (

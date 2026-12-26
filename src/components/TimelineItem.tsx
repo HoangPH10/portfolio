@@ -14,6 +14,36 @@ export function Timeline({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Logo beside the title, organization and dates. The logo sits on white so it reads in both themes. */
+export function TimelineHeader({
+  logo,
+  title,
+  organization,
+  period,
+  children,
+}: {
+  logo: string;
+  title: string;
+  organization: string;
+  period: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-start gap-4">
+      <div className="flex h-14 w-24 shrink-0 items-center justify-center rounded-md border border-hairline bg-white p-1.5 sm:h-16 sm:w-28 sm:p-2">
+        {/* The organization is named right beside it */}
+        <img src={logo} alt="" className="size-full object-contain" />
+      </div>
+      <div className="min-w-0">
+        <h3 className="text-xl leading-snug font-bold text-heading">{title}</h3>
+        <p className="text-signal">{organization}</p>
+        <p className="mt-1 text-sm text-violet-ink">{period}</p>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 /** One card. Full width beside the line on phones, alternating sides from `md` up. */
 export function TimelineItem({ side, children }: { side: 'left' | 'right'; children: React.ReactNode }) {
   return (
@@ -30,7 +60,7 @@ export function TimelineItem({ side, children }: { side: 'left' | 'right'; child
       />
       <div
         data-glow
-        className={`w-full min-w-0 rounded-lg border border-hairline bg-panel p-5 md:w-5/12 md:p-6 ${
+        className={`w-full min-w-0 rounded-lg border border-hairline bg-panel p-5 md:w-[calc(50%-2rem)] md:p-6 ${
           side === 'left' ? 'md:mr-auto' : 'md:ml-auto'
         }`}
       >

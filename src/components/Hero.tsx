@@ -16,9 +16,9 @@ export function Hero() {
             Pham Huy Hoang
           </h1>
           <p className="mb-4 text-2xl font-semibold text-heading md:text-3xl">
-            AI Engineer building multi-agent LLM systems in production
+            AI Engineer building multi-agent systems for enterprise teams
           </p>
-          <p className="mb-4 text-lg text-link">Python · LangGraph · MCP · Azure · AWS</p>
+          {/* <p className="mb-4 text-lg text-link">Python · LangGraph · MCP · Azure · AWS</p> */}
           <p className="mb-10 flex items-center justify-center gap-2 text-subtle lg:justify-start">
             <MapPin aria-hidden="true" className="size-4" />
             Hanoi, Vietnam (UTC+7)

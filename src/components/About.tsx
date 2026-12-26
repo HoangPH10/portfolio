@@ -5,9 +5,12 @@ import { SectionHeading } from './SectionHeading';
 export function About() {
   return (
     <section id="about" className="px-6 py-16">
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading title="About Me" />
-        <div className="flex flex-col items-center gap-8 md:flex-row md:gap-12">
+        <div
+          data-glow
+          className="flex flex-col items-center gap-6 rounded-xl border border-hairline bg-panel p-5 sm:p-8 md:flex-row md:gap-10"
+        >
           <img
             src={profileImage}
             alt="Hoang Pham"

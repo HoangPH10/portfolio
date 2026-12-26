@@ -12,7 +12,7 @@ const contacts = [
 export function Contact() {
   return (
     <section id="contact" className="px-6 pt-16 pb-8">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading title="Contact" subtitle="Email is the fastest way to reach me." />
         <div className="grid gap-4 md:grid-cols-3">
           {contacts.map(({ icon: Icon, label, detail, href }) => (
