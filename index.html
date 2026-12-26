@@ -1,16 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Apply the theme before the first paint. Same key and colors as src/theme.ts.
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem('theme'); } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <title>Hoang Pham - AI Engineer</title>
+    <meta name="description" content="AI Engineer in Hanoi building multi-agent LLM systems with Python, LangGraph, MCP, Azure and AWS." />
+    <meta name="theme-color" content="#020817" />
+    <link rel="canonical" href="https://hoangph10.github.io/portfolio/" />
+    <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
 
-  <!DOCTYPE html>
-  <html lang="en">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Hoang Pham - AI Engineer Portfolio</title>
-      <script type="module" crossorigin src="/portfolio/assets/index-qLWwbaHU.js"></script>
-      <link rel="stylesheet" crossorigin href="/portfolio/assets/index-B2vCA_1W.css">
-    </head>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hoangph10.github.io/portfolio/" />
+    <meta property="og:title" content="Hoang Pham - AI Engineer" />
+    <meta property="og:description" content="Multi-agent LLM systems with Python, LangGraph, MCP, Azure and AWS." />
+    <meta property="og:image" content="https://hoangph10.github.io/portfolio/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pham Huy Hoang, AI Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="/portfolio/assets/index-DDMbeZGZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-C9ky9Zf2.css">
+  </head>
 
-    <body>
-      <div id="root"></div>
-    </body>
-  </html>
-  
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
