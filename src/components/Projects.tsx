@@ -226,7 +226,7 @@ const projects: Project[] = [
 ];
 
 const actionClass =
-  'border-line bg-node text-strong hover:border-signal hover:bg-node-hover hover:text-heading';
+  'rounded-full border-signal/50 bg-blue-500/10 text-link hover:border-signal hover:bg-blue-500/20 hover:text-link dark:border-signal/50 dark:bg-blue-500/10 dark:hover:bg-blue-500/20';
 
 function ActionLink({ href, icon: Icon, label }: { href: string; icon: React.ElementType; label: string }) {
   return (
@@ -242,7 +242,7 @@ function TechTags({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {items.map((item) => (
-        <li key={item} className="rounded-full border border-signal/30 bg-blue-500/20 px-3 py-1 text-sm text-link">
+        <li key={item} className="rounded-md bg-node px-2.5 py-1 text-sm font-semibold text-strong">
           {item}
         </li>
       ))}
@@ -264,32 +264,39 @@ function ProjectCard({
       className={`rounded-xl border bg-panel p-5 sm:p-8 ${featured ? 'border-signal/40' : 'border-hairline'}`}
     >
       <h3 className="mb-6 text-2xl font-bold text-heading md:text-3xl">{title}</h3>
-      <div className="mb-6 grid gap-8 lg:grid-cols-2">
-        <dl className="space-y-5">
-          {details.map(({ label, text }) => (
-            <div key={label}>
-              <dt className="mb-1 font-semibold text-heading">{label}</dt>
-              <dd className="leading-relaxed text-body">{text}</dd>
+      <div className="grid gap-8 lg:grid-cols-2">
+        <div>
+          <dl className="space-y-5">
+            {details.map(({ label, text }) => (
+              <div key={label}>
+                <dt className="mb-1 font-semibold text-heading">{label}</dt>
+                <dd className="leading-relaxed text-body">{text}</dd>
+              </div>
+            ))}
+            <div>
+              <dt className="mb-2 font-semibold text-heading">Tech stack</dt>
+              <dd>
+                <TechTags items={tech} />
+              </dd>
             </div>
-          ))}
-        </dl>
+          </dl>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {demo && (
+              <Button
+                size="sm"
+                variant="outline"
+                className={actionClass}
+                onClick={(e: React.MouseEvent<HTMLButtonElement>) => onDemo({ title, url: demo }, e.currentTarget)}
+              >
+                <Video /> Demo
+              </Button>
+            )}
+            {links.map((link) => (
+              <ActionLink key={link.href} {...link} />
+            ))}
+          </div>
+        </div>
         <ArchitectureDiagram {...diagram} />
-      </div>
-      <TechTags items={tech} />
-      <div className="mt-6 flex flex-wrap gap-2">
-        {demo && (
-          <Button
-            size="sm"
-            variant="outline"
-            className={actionClass}
-            onClick={(e: React.MouseEvent<HTMLButtonElement>) => onDemo({ title, url: demo }, e.currentTarget)}
-          >
-            <Video /> Demo
-          </Button>
-        )}
-        {links.map((link) => (
-          <ActionLink key={link.href} {...link} />
-        ))}
       </div>
     </article>
   );
