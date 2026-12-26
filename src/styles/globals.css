@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is([data-theme="dark"] *));
 
 :root {
   --font-size: 14px;
@@ -43,7 +43,58 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-.dark {
+/* Site colors. Light first, dark below. */
+:root {
+  color-scheme: light;
+  --page: #f7f9ff;
+  --page-gradient: linear-gradient(135deg, #f7f9ff 0%, #e8edfc 100%);
+  --panel: rgb(255 255 255 / 0.85);
+  --well: #f3f6fe;
+  --node: #e9eefa;
+  --node-hover: #dde5f7;
+  --line: #a9b6d3;
+  --hairline: #d5ddf0;
+  --heading: #0b1533;
+  --strong: #1e2a4d;
+  --body: #3b4767;
+  --subtle: #55617f;
+  --link: #1447e6;
+  --signal: #2563eb;
+  --signal-2: #7c3aed;
+  --violet-ink: #6d28d9;
+  --gold: #92580a;
+  --grad-1: #2563eb;
+  --grad-2: #7c3aed;
+  --grad-3: #db2777;
+  --glow: rgb(37 99 235 / 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #020817;
+  --page-gradient: linear-gradient(135deg, #020817 0%, #0f172a 100%);
+  --panel: color-mix(in srgb, var(--color-gray-900) 80%, transparent);
+  --well: color-mix(in srgb, var(--color-gray-950) 60%, transparent);
+  --node: color-mix(in srgb, var(--color-gray-800) 60%, transparent);
+  --node-hover: var(--color-gray-800);
+  --line: var(--color-gray-600);
+  --hairline: color-mix(in srgb, var(--color-gray-700) 50%, transparent);
+  --heading: #fff;
+  --strong: var(--color-gray-200);
+  --body: var(--color-gray-300);
+  --subtle: var(--color-gray-400);
+  --link: var(--color-blue-300);
+  --signal: var(--color-blue-400);
+  --signal-2: var(--color-purple-400);
+  --violet-ink: var(--color-purple-300);
+  --gold: var(--color-yellow-300);
+  --grad-1: var(--color-blue-400);
+  --grad-2: var(--color-purple-400);
+  --grad-3: var(--color-pink-400);
+  --glow: rgb(96 165 250 / 0.1);
+}
+
+[data-theme="dark"] {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.145 0 0);
@@ -81,6 +132,26 @@
 }
 
 @theme inline {
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-well: var(--well);
+  --color-node: var(--node);
+  --color-node-hover: var(--node-hover);
+  --color-line: var(--line);
+  --color-hairline: var(--hairline);
+  --color-heading: var(--heading);
+  --color-strong: var(--strong);
+  --color-body: var(--body);
+  --color-subtle: var(--subtle);
+  --color-link: var(--link);
+  --color-signal: var(--signal);
+  --color-signal-2: var(--signal-2);
+  --color-violet-ink: var(--violet-ink);
+  --color-gold: var(--gold);
+  --color-grad-1: var(--grad-1);
+  --color-grad-2: var(--grad-2);
+  --color-grad-3: var(--grad-3);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -127,7 +198,8 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--page);
+    color: var(--body);
   }
 }
 
@@ -188,6 +260,7 @@
 
 html {
   font-size: var(--font-size);
+  scroll-padding-top: 72px; /* height of the fixed nav */
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -196,7 +269,7 @@ html {
   }
 }
 
-/* "Ask my agent" graph: one pass from question to answer. --d is each part's start time. */
+/* Agent graph and project diagrams: one pass along the active path. --d is each part's start time. */
 .trace-line {
   animation: trace-line 0.35s ease-in-out var(--d) both;
 }
@@ -211,7 +284,7 @@ html {
   to { clip-path: inset(0 0 0 0); }
 }
 @keyframes trace-node {
-  from { background-color: transparent; border-color: var(--color-gray-600); color: var(--color-gray-400); }
+  from { background-color: transparent; border-color: var(--line); color: var(--subtle); }
 }
 @keyframes trace-answer {
   from { opacity: 0; }
@@ -219,3 +292,60 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .trace-line, .trace-node, .trace-answer { animation: none; }
 }
+
+/* Moving skill rows. The track holds 4 copies of the row (COPIES in TechStack.tsx) and moves by one. */
+.marquee {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-25%); }
+}
+
+/* Mouse effects, driven by CursorEffects.tsx */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: scale 0.25s, opacity 0.2s, background-color 0.25s;
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--signal);
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 2px solid var(--signal-2);
+}
+.cursor-dot[data-visible="true"] { opacity: 1; }
+.cursor-ring[data-visible="true"] { opacity: 0.6; }
+/* Over something clickable the dot spreads out and fades, so the text under it stays readable */
+.cursor-dot[data-visible="true"][data-hover="true"] { scale: 2.5; opacity: 0.35; }
+.cursor-ring[data-visible="true"][data-hover="true"] { scale: 1.6; opacity: 0.9; }
+
+[data-glow] {
+  background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 70%);
+  background-size: 0 0;
+  background-repeat: no-repeat;
+}
+[data-glow]:hover { background-size: 100% 100%; }
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  [data-glow] { background-image: none; }
+}
+[data-magnetic] { transition-property: translate, color, background-color, border-color; transition-duration: 0.2s; }

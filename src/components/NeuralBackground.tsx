@@ -74,8 +74,7 @@ export function NeuralBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 w-full h-full pointer-events-none"
-      style={{ background: 'linear-gradient(135deg, #020817 0%, #0f172a 100%)' }}
+      className="fixed inset-0 h-full w-full bg-(image:--page-gradient) pointer-events-none"
     />
   );
 }

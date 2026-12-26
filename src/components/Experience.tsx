@@ -51,16 +51,16 @@ const experiences = [
 
 export function Experience() {
   return (
-    <section id="experience" className="scroll-mt-14 px-6 py-16">
+    <section id="experience" className="px-6 py-16">
       <div className="mx-auto max-w-5xl">
         <SectionHeading title="Experience" />
         <Timeline>
           {experiences.map((exp, index) => (
             <TimelineItem key={`${exp.company}-${exp.period}`} side={index % 2 === 0 ? 'left' : 'right'}>
-              <h3 className="text-xl font-bold text-white">{exp.title}</h3>
-              <p className="text-blue-400">{exp.company}</p>
-              <p className="mt-1 mb-4 text-sm text-purple-300">{exp.period}</p>
-              <ul className="mb-4 list-disc space-y-2 pl-5 text-gray-300 marker:text-blue-400">
+              <h3 className="text-xl font-bold text-heading">{exp.title}</h3>
+              <p className="text-signal">{exp.company}</p>
+              <p className="mt-1 mb-4 text-sm text-violet-ink">{exp.period}</p>
+              <ul className="mb-4 list-disc space-y-2 pl-5 text-body marker:text-signal">
                 {exp.points.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
@@ -69,7 +69,7 @@ export function Experience() {
                 {exp.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded-full border border-purple-400/30 bg-purple-500/20 px-3 py-1 text-sm text-purple-300"
+                    className="rounded-full border border-signal-2/30 bg-purple-500/20 px-3 py-1 text-sm text-violet-ink"
                   >
                     {skill}
                   </li>

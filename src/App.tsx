@@ -10,11 +10,12 @@ import { Education } from './components/Education';
 import { TechStack } from './components/TechStack';
 import { Contact } from './components/Contact';
 import { NeuralBackground } from './components/NeuralBackground';
+import { CursorEffects } from './components/CursorEffects';
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="dark min-h-screen bg-background text-foreground relative overflow-x-clip">
+      <div className="relative min-h-screen overflow-x-clip">
         <NeuralBackground />
         <div className="relative z-10">
           <Nav />
@@ -29,6 +30,7 @@ export default function App() {
             <Contact />
           </main>
         </div>
+        <CursorEffects />
       </div>
     </MotionConfig>
   );

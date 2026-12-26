@@ -28,23 +28,23 @@ const certifications: Array<{ title: string; issuer: string; period: string; ver
 
 export function Certifications() {
   return (
-    <section id="certifications" className="scroll-mt-14 px-6 py-16">
+    <section id="certifications" className="px-6 py-16">
       <div className="mx-auto max-w-5xl">
         <SectionHeading title="Certifications" />
         <ul className="grid gap-4 md:grid-cols-2">
           {certifications.map((cert) => (
-            <li key={cert.title} className="flex gap-4 rounded-lg border border-gray-700/50 bg-gray-900/70 p-5">
-              <Award aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-yellow-400" />
+            <li key={cert.title} data-glow className="flex gap-4 rounded-lg border border-hairline bg-panel p-5">
+              <Award aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-gold" />
               <div>
-                <h3 className="font-semibold text-white">{cert.title}</h3>
-                <p className="text-gray-400">{cert.issuer}</p>
-                <p className="mt-1 text-sm text-yellow-300">{cert.period}</p>
+                <h3 className="font-semibold text-heading">{cert.title}</h3>
+                <p className="text-subtle">{cert.issuer}</p>
+                <p className="mt-1 text-sm text-gold">{cert.period}</p>
                 {cert.verifyUrl && (
                   <a
                     href={cert.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 text-sm text-blue-400 hover:underline"
+                    className="mt-2 inline-flex items-center gap-1.5 text-sm text-signal hover:underline"
                   >
                     Verify <ExternalLink aria-hidden="true" className="size-3.5" />
                   </a>

@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowDown, BookOpen, ExternalLink, Github, Linkedin, Video, X } from 'lucide-react';
+import { BookOpen, ExternalLink, Github, Linkedin, Video, X } from 'lucide-react';
 import { Button } from './ui/button';
+import { ArchitectureDiagram, type Diagram } from './ArchitectureDiagram';
 import { SectionHeading } from './SectionHeading';
 
 type Demo = { title: string; url: string };
@@ -11,20 +12,11 @@ const toEmbedUrl = (url: string) => {
   return match ? `https://drive.google.com/file/d/${match[1]}/preview` : url;
 };
 
-type Box = {
-  name: string;
-  does?: string;
-  kind: 'main' | 'agent' | 'system';
-  /** Label on the arrow leading into this box */
-  via?: string;
-};
-
 type Project = {
   title: string;
   featured?: boolean;
   details: Array<{ label: string; text: string }>;
-  /** Boxes run top to bottom, then split into one column per branch */
-  diagram: { steps: Box[]; branches?: Box[][]; caption: string };
+  diagram: Diagram;
   tech: string[];
   demo?: string;
   links: Array<{ label: string; href: string; icon: React.ElementType }>;
@@ -47,6 +39,7 @@ const projects: Project[] = [
       { label: 'Result', text: 'Presented at Microsoft AI Tour Frankfurt on November 6, 2025.' },
     ],
     diagram: {
+      title: 'Follow a request',
       steps: [{ name: 'Deep Agent Framework', kind: 'main' }],
       branches: [
         [
@@ -67,6 +60,18 @@ const projects: Project[] = [
           },
           { name: 'KBE tools', kind: 'system' },
         ],
+      ],
+      routes: [
+        {
+          label: 'Import requirements',
+          result: 'The requirements are classified and imported into Codebeamer ALM.',
+          branches: [0],
+        },
+        {
+          label: 'Extract tailgate parameters',
+          result: 'Values such as weight, angle and height are ready for the KBE tools.',
+          branches: [1],
+        },
       ],
       caption: 'Two agents, each running as its own MCP server',
     },
@@ -102,6 +107,7 @@ const projects: Project[] = [
       { label: 'Result', text: 'Four services deployed to AWS ECS with Terraform.' },
     ],
     diagram: {
+      title: 'Follow a request',
       steps: [
         { name: 'React frontend', kind: 'system' },
         { name: 'FastAPI backend', does: 'Runs the CV match, then starts the interview', kind: 'main', via: 'HTTP, streamed over SSE' },
@@ -126,6 +132,18 @@ const projects: Project[] = [
           { name: 'Azure OpenAI', kind: 'system' },
         ],
       ],
+      routes: [
+        {
+          label: 'Score my CV',
+          result: 'The candidate sees how well their CV fits the job.',
+          branches: [0],
+        },
+        {
+          label: 'Practice the interview',
+          result: 'The candidate gets questions based on their CV and feedback on each answer.',
+          branches: [1],
+        },
+      ],
       caption: 'Both agents are LangGraph workflows that save their state to SQLite',
     },
     tech: ['LangGraph', 'A2A Protocol', 'FastAPI', 'React', 'Azure OpenAI', 'AWS ECS', 'Terraform'],
@@ -147,6 +165,7 @@ const projects: Project[] = [
       { label: 'Result', text: 'A working chatbot that shows each tool call and result as it answers. The code is public.' },
     ],
     diagram: {
+      title: 'Follow a request',
       steps: [
         { name: 'Streamlit chat', kind: 'system' },
         { name: 'LangChain agent', does: 'Runs on Gemini and decides when to search', kind: 'main' },
@@ -155,6 +174,19 @@ const projects: Project[] = [
       branches: [
         [{ name: 'Azure OpenAI', does: 'Embeds the question', kind: 'system' }],
         [{ name: 'Azure AI Search', does: 'Runs a keyword and vector query', kind: 'system' }],
+      ],
+      routes: [
+        {
+          label: 'Ask about a document',
+          result: 'The agent writes its answer from the search results.',
+          branches: [0, 1],
+        },
+        {
+          label: 'Say hello',
+          result: 'A greeting needs no search, so the agent can answer on its own.',
+          branches: [],
+          lastStep: 1,
+        },
       ],
       caption: 'The agent and the search tool run as separate services',
     },
@@ -177,6 +209,7 @@ const projects: Project[] = [
       { label: 'Result', text: 'Works from the command line or a Streamlit app. The code is public.' },
     ],
     diagram: {
+      title: 'From PDF to website',
       steps: [
         { name: 'CV in PDF', kind: 'system' },
         { name: 'Azure Document Intelligence', does: 'Converts the PDF to Markdown', kind: 'agent' },
@@ -193,7 +226,7 @@ const projects: Project[] = [
 ];
 
 const actionClass =
-  'border-gray-600 bg-gray-800/60 text-gray-200 hover:border-blue-400 hover:bg-gray-800 hover:text-white';
+  'border-line bg-node text-strong hover:border-signal hover:bg-node-hover hover:text-heading';
 
 function ActionLink({ href, icon: Icon, label }: { href: string; icon: React.ElementType; label: string }) {
   return (
@@ -209,61 +242,11 @@ function TechTags({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {items.map((item) => (
-        <li key={item} className="rounded-full border border-blue-400/30 bg-blue-500/20 px-3 py-1 text-sm text-blue-300">
+        <li key={item} className="rounded-full border border-signal/30 bg-blue-500/20 px-3 py-1 text-sm text-link">
           {item}
         </li>
       ))}
     </ul>
-  );
-}
-
-const boxStyles = {
-  main: 'border-purple-400/50 bg-purple-500/15',
-  agent: 'border-blue-400/50 bg-blue-500/15',
-  system: 'border-gray-600 bg-gray-800/60',
-};
-
-function DiagramBox({ box, arrow, grow }: { box: Box; arrow: boolean; grow?: boolean }) {
-  return (
-    <>
-      {arrow && (
-        <div className="flex items-center justify-center gap-1.5 py-2 text-sm text-gray-400">
-          <ArrowDown aria-hidden="true" className="size-4" /> {box.via}
-        </div>
-      )}
-      <div
-        className={`flex flex-col justify-center rounded-lg border px-2 py-3 text-center sm:px-4 ${boxStyles[box.kind]} ${
-          grow ? 'flex-1' : ''
-        }`}
-      >
-        <p className="font-semibold text-white">{box.name}</p>
-        {box.does && <p className="mt-1 text-xs text-gray-300 sm:text-sm">{box.does}</p>}
-      </div>
-    </>
-  );
-}
-
-function ArchitectureDiagram({ steps, branches, caption }: Project['diagram']) {
-  return (
-    <figure className="self-start rounded-lg border border-gray-700/50 bg-gray-950/60 p-4 sm:p-6">
-      <div className="flex flex-col">
-        {steps.map((box, index) => (
-          <DiagramBox key={index} box={box} arrow={index > 0} />
-        ))}
-      </div>
-      {branches && (
-        <div className="grid grid-cols-2 gap-x-3 sm:gap-x-6">
-          {branches.map((branch, column) => (
-            <div key={column} className="flex min-w-0 flex-col">
-              {branch.map((box, index) => (
-                <DiagramBox key={index} box={box} arrow grow={index === 0} />
-              ))}
-            </div>
-          ))}
-        </div>
-      )}
-      <figcaption className="mt-4 text-center text-sm text-gray-400">{caption}</figcaption>
-    </figure>
   );
 }
 
@@ -277,15 +260,16 @@ function ProjectCard({
   const { title, featured, details, diagram, tech, demo, links } = project;
   return (
     <article
-      className={`rounded-xl border bg-gray-900/80 p-5 sm:p-8 ${featured ? 'border-blue-400/40' : 'border-gray-700/50'}`}
+      data-glow
+      className={`rounded-xl border bg-panel p-5 sm:p-8 ${featured ? 'border-signal/40' : 'border-hairline'}`}
     >
-      <h3 className="mb-6 text-2xl font-bold text-white md:text-3xl">{title}</h3>
+      <h3 className="mb-6 text-2xl font-bold text-heading md:text-3xl">{title}</h3>
       <div className="mb-6 grid gap-8 lg:grid-cols-2">
         <dl className="space-y-5">
           {details.map(({ label, text }) => (
             <div key={label}>
-              <dt className="mb-1 font-semibold text-white">{label}</dt>
-              <dd className="leading-relaxed text-gray-300">{text}</dd>
+              <dt className="mb-1 font-semibold text-heading">{label}</dt>
+              <dd className="leading-relaxed text-body">{text}</dd>
             </div>
           ))}
         </dl>
@@ -327,7 +311,7 @@ export function Projects() {
 
   return (
     <>
-    <section id="projects" className="scroll-mt-14 px-6 py-16">
+    <section id="projects" className="px-6 py-16">
       <div className="mx-auto max-w-6xl">
         <SectionHeading title="Projects" />
         <div className="space-y-8">
