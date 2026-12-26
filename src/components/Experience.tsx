@@ -6,19 +6,40 @@ import fptLogo from '../assets/logos/fpt-software.svg';
 import nttLogo from '../assets/logos/ntt-data.svg';
 import panasonicLogo from '../assets/logos/panasonic.svg';
 
-const experiences = [
+type Job = {
+  title: string;
+  company: string;
+  logo: string;
+  period: string;
+  points: Array<{ project?: string; text: string }>;
+  skills: string[];
+};
+
+const experiences: Job[] = [
   {
     title: 'AI Engineer',
     company: 'NTT DATA VDS',
     logo: nttLogo,
     period: 'July 2025 - Present',
     points: [
-      'Developed a way to convert LangChain tool calls into MCP tool calls, and integrated the MCP server with Deep Agents for a systems engineering copilot.',
-      'Migrated unit tests to pytest and automated them in GitLab CI, reaching over 80% coverage and cutting test time by 20%.',
-      'Built CV-matching and interview agents with LangGraph and FastAPI, deployed to AWS ECS with Terraform and to an internal Kubernetes cluster.',
-      'Moved Azure Data Factory and Databricks pipelines from sequential to parallel execution, cutting 3-10 minutes from each run.',
+      {
+        project: 'Systems engineering copilot',
+        text: 'Developed a method to convert LangChain tool calls into MCP tool calls, then integrated the MCP server with Deep Agents. Moved the tests to pytest and GitLab CI, reaching over 80% coverage and cutting test time by 20%.',
+      },
+      {
+        project: 'Brose Multi-Agent Services',
+        text: 'Worked on agents that extract requirements and tailgate parameters from PDF specifications. Presented at Microsoft AI Tour Frankfurt 2025.',
+      },
+      {
+        project: 'Interview application',
+        text: 'Built LangGraph agents that score how well a CV fits a job and run a practice interview. Deployed them to AWS ECS with Terraform and to an internal Kubernetes cluster for company-wide use.',
+      },
+      {
+        project: 'Data pipeline monitoring',
+        text: 'Built a service that picks up failed Azure Data Factory runs, uses an LLM with an error knowledge base to find the cause and suggest a fix, then opens a Jira ticket and sends an Outlook alert. Moved pipelines to parallel execution, cutting 3-10 minutes from each run.',
+      },
     ],
-    skills: ['Multi-Agent Systems', 'MCP', 'Azure', 'AWS', 'FastAPI'],
+    skills: ['LangGraph', 'MCP', 'FastAPI', 'Azure', 'AWS', 'Kubernetes'],
   },
   {
     title: 'AI Engineer',
@@ -26,11 +47,16 @@ const experiences = [
     logo: panasonicLogo,
     period: 'August 2024 - June 2025',
     points: [
-      'Built a retail pipeline that captures shelf images, reads price tags with Azure OCR and stores the results in Azure Blob Storage.',
-      'Designed Flask APIs backed by PostgreSQL to serve the pipeline data.',
-      'Adapted PointNet to a custom dataset for 3D object segmentation and classification, reaching over 92% accuracy.',
+      {
+        project: 'Planogram service',
+        text: 'Built a pipeline that captures shelf images, reads price tags with Azure OCR and stores the results in Azure Blob Storage. Designed its Flask APIs and PostgreSQL database.',
+      },
+      {
+        project: '3D BIM system',
+        text: 'Adapted PointNet to a custom dataset for 3D object segmentation and classification, reaching over 92% accuracy. Packaged the workflows with Docker.',
+      },
     ],
-    skills: ['Computer Vision', '3D Deep Learning', 'Azure', 'Flask'],
+    skills: ['Computer Vision', '3D Deep Learning', 'Azure', 'Flask', 'PostgreSQL', 'Docker'],
   },
   {
     title: 'AI Engineer',
@@ -38,11 +64,16 @@ const experiences = [
     logo: arsLogo,
     period: 'April 2023 - July 2024',
     points: [
-      'Built an OCR pipeline that extracts invoice numbers, product codes, quantities and unit costs from Japanese invoices.',
-      'Fine-tuned the CRAFT text detection model to over 85% F1, then converted it to ONNX and TensorRT, helping cut total processing time by 1.5 seconds.',
-      'Retrained YOLOv8s to count feeding cows from live camera streams, reaching 88.6% mAP.',
+      {
+        project: 'Business form reader',
+        text: 'Designed and deployed a pipeline that extracts invoice numbers, product codes, quantities and unit costs from Japanese invoices. Fine-tuned the CRAFT text detection model to over 85% F1 and converted it to ONNX and TensorRT, helping cut total processing time by 1.5 seconds.',
+      },
+      {
+        project: 'Cow management',
+        text: 'Retrained YOLOv8s to detect cow heads and count the cows eating in each area, reaching 88.6% mAP. Built a Flask demo that streams live camera video to the AI server and shows the results.',
+      },
     ],
-    skills: ['OCR', 'Object Detection', 'ONNX', 'TensorRT'],
+    skills: ['OCR', 'Object Detection', 'ONNX', 'TensorRT', 'Flask'],
   },
   {
     title: 'Frontend Developer',
@@ -50,8 +81,8 @@ const experiences = [
     logo: fptLogo,
     period: 'July 2021 - April 2022',
     points: [
-      'Implemented web features with React and Node.js.',
-      'Met with clients daily to agree on tasks, process and progress.',
+      { text: 'Implemented web features with React and Node.js.' },
+      { text: 'Met with clients daily to agree on tasks, process and progress.' },
     ],
     skills: ['React', 'Node.js'],
   },
@@ -66,9 +97,12 @@ export function Experience() {
           {experiences.map((exp, index) => (
             <TimelineItem key={`${exp.company}-${exp.period}`} side={index % 2 === 0 ? 'left' : 'right'}>
               <TimelineHeader logo={exp.logo} title={exp.title} organization={exp.company} period={exp.period} />
-              <ul className="mt-5 mb-4 list-disc space-y-2 pl-5 text-body marker:text-signal">
-                {exp.points.map((point) => (
-                  <li key={point}>{point}</li>
+              <ul className="mt-5 mb-5 list-disc space-y-3 pl-5 text-body marker:text-signal">
+                {exp.points.map(({ project, text }) => (
+                  <li key={text}>
+                    {project && <span className="block font-semibold text-heading">{project}</span>}
+                    {text}
+                  </li>
                 ))}
               </ul>
               <ul className="flex flex-wrap gap-2">
