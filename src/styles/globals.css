@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -186,4 +188,34 @@
 
 html {
   font-size: var(--font-size);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* "Ask my agent" graph: one pass from question to answer. --d is each part's start time. */
+.trace-line {
+  animation: trace-line 0.35s ease-in-out var(--d) both;
+}
+.trace-node {
+  animation: trace-node 0.25s ease-out var(--d) both;
+}
+.trace-answer {
+  animation: trace-answer 0.3s ease-out var(--d) both;
+}
+@keyframes trace-line {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes trace-node {
+  from { background-color: transparent; border-color: var(--color-gray-600); color: var(--color-gray-400); }
+}
+@keyframes trace-answer {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-line, .trace-node, .trace-answer { animation: none; }
 }

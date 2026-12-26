@@ -1,11 +1,29 @@
+# Portfolio
 
-  # AI Engineer Portfolio Website (Community)
+Source for [hoangph10.github.io/portfolio](https://hoangph10.github.io/portfolio/), the personal site of Hoang Pham, AI Engineer.
 
-  This is a code bundle for AI Engineer Portfolio Website (Community). The original project is available at https://www.figma.com/design/RG94LpVy7DIDkXQjPczAkl/AI-Engineer-Portfolio-Website--Community-.
+Built with React, Vite and Tailwind CSS 4, and hosted on GitHub Pages.
 
-  ## Running the code
+## Run locally
 
-  Run `npm i` to install the dependencies.
+```bash
+npm install
+npm run dev
+```
 
-  Run `npm run dev` to start the development server.
-  
+## Edit the content
+
+| What | Where |
+|---|---|
+| Email, GitHub and LinkedIn links | `src/profile.ts` |
+| Each section of the page | `src/components/<Section>.tsx` |
+| Title, description and link preview | `index.html`, `public/og-image.png` |
+| CV download | Add `public/CV_AI_Engineer_PhamHuyHoang.pdf`. The button is hidden while the file is missing. |
+
+## Deploy
+
+```bash
+npm run build      # outputs to build/
+npx vite preview   # check the build
+npm run deploy     # publishes build/ to the gh-pages branch
+```

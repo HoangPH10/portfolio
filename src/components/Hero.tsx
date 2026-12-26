@@ -1,95 +1,50 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { Brain, Cpu, Zap } from 'lucide-react';
+import { Download, Github, Linkedin, MapPin } from 'lucide-react';
+import { AgentGraph } from './AgentGraph';
+import { Button } from './ui/button';
+import { profile } from '../profile';
+
+const outline = 'border-gray-600 bg-gray-900/60 text-white hover:border-blue-400 hover:bg-gray-800 hover:text-white';
+const primary = 'bg-blue-500 text-white hover:bg-blue-600';
 
 export function Hero() {
   return (
-    <section className="min-h-screen flex items-center justify-center px-6 relative">
-      <div className="text-center max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="mb-8"
-        >
-          <h1 className="text-5xl md:text-5xl font-bold mb-4">
-            {"PHAM HUY HOANG".split("").map((letter, index) => (
-              <motion.span
-                key={index}
-                initial={{ opacity: 0, y: 50, rotateX: -90 }}
-                animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                transition={{
-                  duration: 0.8,
-                  delay: index * 0.1,
-                  ease: "easeOut"
-                }}
-                className="inline-block bg-gradient-to-r from-blue-400 via-purple-500 to-pink-400 bg-clip-text text-transparent"
-                style={{ 
-                  perspective: "1000px",
-                  transformStyle: "preserve-3d"
-                }}
-                whileHover={{
-                  scale: 1.2,
-                  rotateY: 360,
-                  transition: { duration: 0.5 }
-                }}
-              >
-                {letter === " " ? "\u00A0" : letter}
-              </motion.span>
-            ))}
+    <section id="top" className="flex min-h-[85svh] items-center px-6 pt-24 pb-12">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2">
+        <div className="text-center lg:text-left">
+          <h1 className="mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text pb-2 text-5xl leading-tight font-bold text-transparent md:text-7xl md:leading-tight lg:text-6xl lg:leading-tight">
+            Pham Huy Hoang
           </h1>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-3xl md:text-5xl font-bold text-white mb-6"
-          >
-            Welcome to My Portfolio
-          </motion.div>
-        </motion.div>
+          <p className="mb-4 text-2xl font-semibold text-white md:text-3xl">
+            AI Engineer building multi-agent LLM systems in production
+          </p>
+          <p className="mb-4 text-lg text-blue-300">Python · LangGraph · MCP · Azure · AWS</p>
+          <p className="mb-10 flex items-center justify-center gap-2 text-gray-400 lg:justify-start">
+            <MapPin aria-hidden="true" className="size-4" />
+            Hanoi, Vietnam (UTC+7)
+          </p>
 
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto"
-        >
-          Exploring Artificial Intelligence, Machine Learning & Data Science
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-          className="flex justify-center space-x-8 mb-12"
-        >
-          {[Brain, Cpu, Zap].map((Icon, index) => (
-            <motion.div
-              key={index}
-              animate={{ 
-                rotate: 360,
-                scale: [1, 1.2, 1]
-              }}
-              transition={{ 
-                rotate: { duration: 10, repeat: Infinity, ease: "linear" },
-                scale: { duration: 2, repeat: Infinity, delay: index * 0.3 }
-              }}
-              className="p-4 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-400/30"
-            >
-              <Icon size={40} className="text-blue-400" />
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5, duration: 0.8 }}
-          className="space-y-4"
-        >
-          <div className="text-lg text-gray-400">Mid-level AI Engineer</div>
-          <div className="text-blue-400">Building LLM systems with Python, Deep Learning, and Cloud platform</div>
-        </motion.div>
+          <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
+            {profile.cv && (
+              <Button asChild size="lg" className={primary}>
+                <a href={profile.cv} download>
+                  <Download /> Download CV
+                </a>
+              </Button>
+            )}
+            <Button asChild size="lg" variant="outline" className={outline}>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+                <Github /> GitHub
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className={outline}>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                <Linkedin /> LinkedIn
+              </a>
+            </Button>
+          </div>
+        </div>
+        <AgentGraph />
       </div>
     </section>
   );

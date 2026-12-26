@@ -1,87 +1,79 @@
 import React, { useEffect, useRef } from 'react';
 
+const LINK_DISTANCE = 150;
+
 export function NeuralBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
-
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
 
-    const nodes: Array<{ x: number; y: number; vx: number; vy: number }> = [];
-    const nodeCount = 50;
+    const nodes = Array.from({ length: window.innerWidth < 768 ? 12 : 28 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+    }));
 
-    // Initialize nodes
-    for (let i = 0; i < nodeCount; i++) {
-      nodes.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
-      });
-    }
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    function animate() {
-      ctx.fillStyle = 'rgba(2, 8, 23, 0.05)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Update and draw nodes
       nodes.forEach((node, i) => {
-        node.x += node.vx;
-        node.y += node.vy;
+        // Move, wrapping around the edges
+        node.x = (node.x + node.vx + canvas.width) % canvas.width;
+        node.y = (node.y + node.vy + canvas.height) % canvas.height;
 
-        // Wrap around edges
-        if (node.x < 0) node.x = canvas.width;
-        if (node.x > canvas.width) node.x = 0;
-        if (node.y < 0) node.y = canvas.height;
-        if (node.y > canvas.height) node.y = 0;
-
-        // Draw node
         ctx.beginPath();
         ctx.arc(node.x, node.y, 2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(59, 130, 246, 0.6)';
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.3)';
         ctx.fill();
 
-        // Draw connections
-        nodes.slice(i + 1).forEach(otherNode => {
-          const distance = Math.sqrt(
-            Math.pow(node.x - otherNode.x, 2) + Math.pow(node.y - otherNode.y, 2)
-          );
-
-          if (distance < 150) {
+        for (const other of nodes.slice(i + 1)) {
+          const distance = Math.hypot(node.x - other.x, node.y - other.y);
+          if (distance < LINK_DISTANCE) {
             ctx.beginPath();
             ctx.moveTo(node.x, node.y);
-            ctx.lineTo(otherNode.x, otherNode.y);
-            ctx.strokeStyle = `rgba(59, 130, 246, ${0.3 - distance / 500})`;
-            ctx.lineWidth = 1;
+            ctx.lineTo(other.x, other.y);
+            ctx.strokeStyle = `rgba(59, 130, 246, ${0.15 * (1 - distance / LINK_DISTANCE)})`;
             ctx.stroke();
           }
-        });
+        }
       });
 
-      requestAnimationFrame(animate);
-    }
+      frame = requestAnimationFrame(animate);
+    };
 
-    animate();
+    const start = () => {
+      cancelAnimationFrame(frame);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!reducedMotion.matches) animate();
+    };
+    start();
 
+    window.addEventListener('resize', resizeCanvas);
+    reducedMotion.addEventListener('change', start);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener('resize', resizeCanvas);
+      reducedMotion.removeEventListener('change', start);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="fixed inset-0 w-full h-full pointer-events-none"
       style={{ background: 'linear-gradient(135deg, #020817 0%, #0f172a 100%)' }}
     />

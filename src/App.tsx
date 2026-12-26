@@ -1,4 +1,6 @@
 import React from 'react';
+import { MotionConfig } from 'motion/react';
+import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Projects } from './components/Projects';
@@ -11,18 +13,23 @@ import { NeuralBackground } from './components/NeuralBackground';
 
 export default function App() {
   return (
-    <div className="dark min-h-screen bg-background text-foreground relative overflow-x-hidden">
-      <NeuralBackground />
-      <div className="relative z-10">
-        <Hero />
-        <About />
-        <Projects />
-        <Experience />
-        <TechStack />
-        <Education />
-        <Certifications />
-        <Contact />
+    <MotionConfig reducedMotion="user">
+      <div className="dark min-h-screen bg-background text-foreground relative overflow-x-clip">
+        <NeuralBackground />
+        <div className="relative z-10">
+          <Nav />
+          <main>
+            <Hero />
+            <About />
+            <Projects />
+            <Experience />
+            <TechStack />
+            <Education />
+            <Certifications />
+            <Contact />
+          </main>
+        </div>
       </div>
-    </div>
+    </MotionConfig>
   );
 }

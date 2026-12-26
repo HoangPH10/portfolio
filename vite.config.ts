@@ -1,11 +1,17 @@
 
   import { defineConfig } from 'vite';
   import react from '@vitejs/plugin-react-swc';
+  import tailwindcss from '@tailwindcss/vite';
+  import fs from 'fs';
   import path from 'path';
 
   export default defineConfig({
     base: '/portfolio/',
-    plugins: [react()],
+    plugins: [react(), tailwindcss()],
+    define: {
+      // The "Download CV" button only renders when public/CV_AI_Engineer_PhamHuyHoang.pdf exists.
+      __HAS_CV__: JSON.stringify(fs.existsSync(path.resolve(__dirname, 'public/CV_AI_Engineer_PhamHuyHoang.pdf'))),
+    },
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {

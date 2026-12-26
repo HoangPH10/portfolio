@@ -1,121 +1,37 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { SectionHeading } from './SectionHeading';
+
+const categories = [
+  { name: 'LLM & Agents', skills: ['LangGraph', 'LangChain', 'MCP', 'Azure OpenAI', 'Azure AI Search'] },
+  { name: 'Machine Learning', skills: ['PyTorch', 'Scikit-learn', 'Pandas', 'NumPy', 'Matplotlib'] },
+  { name: 'Languages', skills: ['Python', 'SQL', 'JavaScript'] },
+  { name: 'Backend', skills: ['FastAPI', 'Flask'] },
+  { name: 'Cloud & DevOps', skills: ['Azure', 'AWS', 'Docker', 'Kubernetes'] },
+  { name: 'Tools', skills: ['Git', 'Linux', 'Jira'] },
+];
 
 export function TechStack() {
-  const techCategories = [
-    {
-      category: "Programming Languages",
-      skills: [
-        { name: "Python", icon: "🐍" },
-        { name: "SQL", icon: "🗃️" },
-        { name: "JavaScript", icon: "⚡" },
-      ]
-    },
-     {
-      category: "AI/ML Frameworks",
-      skills: [
-        { name: "PyTorch", icon: "🔥" },
-        { name: "Scikit-learn", icon: "🔬" },
-        { name: "LangChain", icon: "🦜" },
-        // { name: "LangGraph", icon: "🕸️" }
-      ]
-    },
-     {
-      category: "Cloud Development",
-      skills: [
-        { name: "AWS", icon: "☁️" },
-        { name: "Azure", icon: "☁️" }
-      ]
-    },
-      {
-      category: "Backend Development",
-      skills: [
-         { name: "FastAPI", icon: "🚀" },
-        { name: "Flask", icon: "⚗️" },
-      ]
-    },
-    {
-      category: "Data & Visualization",
-      skills: [
-        { name: "Pandas", icon: "🐼" },
-        { name: "NumPy", icon: "🔢" },
-        { name: "Matplotlib", icon: "📊" }
-      ]
-    },
-   
-    
-    {
-      category: "Tools & Platforms",
-      skills: [
-        // { name: "Docker", icon: "🐳" },
-        { name: "Git", icon: "🌱" },
-        { name: "Linux", icon: "🐧" },
-        { name: "Jira", icon: "📋" },
-      ]
-    },
-   
-  ];
-
   return (
-    <section className="py-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent">
-            Tech Stack
-          </h2>
-          <p className="text-gray-400 text-lg">
-            Technologies and tools I use to build intelligent systems
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {techCategories.map((category, categoryIndex) => (
-            <motion.div
-              key={category.category}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: categoryIndex * 0.2 }}
-              viewport={{ once: true }}
-              className="bg-gray-900/50 backdrop-blur-sm border border-gray-700/50 rounded-lg p-6 hover:border-purple-400/50 transition-all duration-300"
-            >
-              <h3 className="text-xl font-bold text-white mb-6 text-center">
-                {category.category}
-              </h3>
-              
-              <div className="space-y-4">
-                {category.skills.map((skill, index) => (
-                  <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: categoryIndex * 0.2 + index * 0.1 }}
-                    viewport={{ once: true }}
-                    className="flex items-center space-x-4 bg-gray-800/50 p-4 rounded-lg shadow-md hover:bg-gray-700/50 transition-colors duration-300"
+    <section id="skills" className="scroll-mt-14 px-6 py-16">
+      <div className="mx-auto max-w-4xl">
+        <SectionHeading title="Tech Stack" />
+        <dl className="space-y-5">
+          {categories.map((category) => (
+            <div key={category.name} className="sm:flex sm:items-baseline sm:gap-6">
+              <dt className="mb-2 font-semibold text-white sm:mb-0 sm:w-40 sm:shrink-0">{category.name}</dt>
+              <dd className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-blue-400/30 bg-blue-500/15 px-3 py-1 text-sm text-blue-200"
                   >
-                    <motion.div
-                      whileHover={{ scale: 1.3, rotate: 15 }}
-                      className="text-3xl text-purple-400"
-                    >
-                      {skill.icon}
-                    </motion.div>
-
-                    <div className="flex-1">
-                      <div className="flex justify-between items-center mb-1">
-                        <span className="text-white font-semibold text-lg">{skill.name}</span>
-                      </div>
-                    </div>
-                  </motion.div>
+                    {skill}
+                  </span>
                 ))}
-              </div>
-            </motion.div>
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
